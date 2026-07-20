@@ -1,0 +1,40 @@
+{
+  "events": [],
+  "submissions": [
+    {
+      "id": "08525617-380d-44d5-ae07-281faa1f8f49",
+      "subject": "dsadsad",
+      "message": "sadasdas",
+      "mood": "sweet",
+      "submittedBy": "Elle",
+      "senderEmail": "sheerenellezeosman@gmail.com",
+      "recipient": "Hans",
+      "recipientEmail": "hansestrera@gmail.com",
+      "submittedAt": "2026-05-10T04:21:41.991Z",
+      "status": "unread"
+    },
+    {
+      "id": "8aaf662f-86b3-4e6d-bd2b-91bfa1891edf",
+      "subject": "dsadsad",
+      "message": "balahalaha",
+      "mood": "sweet",
+      "submittedBy": "Hans",
+      "senderEmail": "hansestrera@gmail.com",
+      "recipient": "Elle",
+      "recipientEmail": "sheerenellezeosman@gmail.com",
+      "submittedAt": "2026-05-10T04:20:50.080Z",
+      "status": "unread"
+    }
+  ],
+  "users": {
+    "Hans": {
+      "gmail": "hansestrera@gmail.com"
+    },
+    "Elle": {
+      "gmail": "sheerenellezeosman@gmail.com"
+    },
+    "Elleze": {
+      "gmail": ""
+    }
+  }
+}

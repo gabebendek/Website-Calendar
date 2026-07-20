@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hans & Elleze Calendar</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="login-view" id="loginView" aria-labelledby="loginTitle">
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="moon"></div>
+          <div class="stars"></div>
+          <div class="horizon"></div>
+          <div class="date-card one">Dinner<br /><strong>7:00</strong></div>
+          <div class="date-card two">Movie<br /><strong>Sat</strong></div>
+        </div>
+        <div class="login-panel">
+          <p class="eyebrow">Private landian planner</p>
+          <h1 id="loginTitle">Hans & Elleze</h1>
+          <p class="intro">
+            Enter your Gmail first, then choose who is logging in.
+          </p>
+          <label class="gmail-login">
+            Gmail account
+            <input
+              id="gmailInput"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="name@gmail.com"
+              required
+            />
+          </label>
+          <div class="login-actions" role="group" aria-label="Choose login">
+            <button class="primary" data-login="Hans" type="button">
+              Log in as Hans
+            </button>
+            <button
+              class="secondary elle-login"
+              data-login="Elle"
+              type="button"
+            >
+              Log in as Elleze
+            </button>
+          </div>
+          <p class="login-error" id="loginError" role="alert"></p>
+        </div>
+      </section>
+
+      <section
+        class="app-view hidden"
+        id="appView"
+        aria-label="Calendar dashboard"
+      >
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Shared calendar</p>
+            <h1>Hans & Elleze</h1>
+          </div>
+          <div class="session">
+            <img
+              class="profile-photo"
+              id="activeProfile"
+              src="hans-profile.svg"
+              alt="Active profile"
+            />
+            <span id="activeUser"></span>
+            <span class="email-chip" id="activeEmail"></span>
+            <button class="ghost" id="logoutButton" type="button">
+              Log out
+            </button>
+          </div>
+        </header>
+
+        <section class="daily-board" aria-labelledby="dailyTitle">
+          <div class="daily-header">
+            <div>
+              <p class="eyebrow">Daily focus</p>
+              <h2 id="dailyTitle">Daily Task & Challenge</h2>
+              <p class="today-date" id="todayDate"></p>
+            </div>
+            <div class="daily-actions">
+              <button class="primary" id="openDailyModal" type="button">
+                + Add Task and Challenge for Today
+              </button>
+              <button class="secondary" id="resetDailyTasks" type="button">
+                Reset Today's Tasks
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-copy">
+              <span id="progressText">Today's Progress: 0%</span>
+              <strong id="completedCount">Completed: 0 / 5</strong>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-label="Today's progress"
+            >
+              <span class="progress-fill" id="progressFill"></span>
+            </div>
+            <div class="progress-percent" id="progressPercent">0%</div>
+          </div>
+
+          <div class="daily-layout">
+            <div class="task-list" id="dailyTaskList" aria-label="Today's tasks"></div>
+            <aside class="challenge-card" id="challengeCard">
+              <p class="eyebrow">Challenge</p>
+              <h3>Today's Challenge</h3>
+              <p id="challengeText"></p>
+            </aside>
+          </div>
+          <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+        </section>
+
+        <section class="calendar-toolbar" aria-label="Calendar controls">
+          <button
+            class="icon-btn"
+            id="prevMonth"
+            type="button"
+            aria-label="Previous month"
+          >
+            <span aria-hidden="true">&#8249;</span>
+          </button>
+          <h2 id="monthLabel"></h2>
+          <button
+            class="icon-btn"
+            id="nextMonth"
+            type="button"
+            aria-label="Next month"
+          >
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+          <label class="period-picker">
+            Month
+            <select id="monthSelect" aria-label="Calendar month">
+              <option value="0">January</option>
+              <option value="1">February</option>
+              <option value="2">March</option>
+              <option value="3">April</option>
+              <option value="4">May</option>
+              <option value="5">June</option>
+              <option value="6">July</option>
+              <option value="7">August</option>
+              <option value="8">September</option>
+              <option value="9">October</option>
+              <option value="10">November</option>
+              <option value="11">December</option>
+            </select>
+          </label>
+          <label class="period-picker">
+            Year
+            <select id="yearSelect" aria-label="Calendar year">
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </label>
+          <button class="primary compact" id="todayButton" type="button">
+            Today
+          </button>
+          <span class="date-range">All months, 2026-2030</span>
+        </section>
+
+        <div class="workspace">
+          <section class="calendar-surface" aria-label="Monthly calendar">
+            <div class="weekday-row" aria-hidden="true">
+              <span>Sun</span>
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </section>
+
+          <aside class="side-panel">
+            <section class="tool-card">
+              <div class="section-heading">
+                <p class="eyebrow">Agenda editor</p>
+                <h2 id="selectedDateLabel"></h2>
+              </div>
+              <form id="agendaForm" class="form-stack">
+                <input type="hidden" id="eventId" />
+                <label>
+                  Title
+                  <input
+                    id="eventTitle"
+                    name="title"
+                    required
+                    maxlength="80"
+                    placeholder="Dinner, study date, anniversary"
+                  />
+                </label>
+                <div class="two-col">
+                  <label>
+                    Time
+                    <input id="eventTime" name="time" type="time" />
+                  </label>
+                  <label>
+                    Type
+                    <select id="eventType" name="type">
+                      <option value="date">Date</option>
+                      <option value="todo">Todo</option>
+                      <option value="reminder">Reminder</option>
+                      <option value="special">Special</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  Notes
+                  <textarea
+                    id="eventNotes"
+                    name="notes"
+                    rows="4"
+                    placeholder="Add details, location, budget, or reminders"
+                  ></textarea>
+                </label>
+                <div class="form-actions">
+                  <button class="primary" type="submit">Save agenda</button>
+                  <button class="secondary" id="clearForm" type="button">
+                    New
+                  </button>
+                  <button class="danger hidden" id="deleteEvent" type="button">
+                    Delete
+                  </button>
+                </div>
+              </form>
+              <div class="day-agenda">
+                <h3>Agenda</h3>
+                <div class="selected-events" id="selectedEvents"></div>
+              </div>
+            </section>
+
+            <section class="tool-card">
+              <div class="section-heading">
+                <p class="eyebrow">Backend form</p>
+                <h2>Requests & notes</h2>
+              </div>
+              <form id="backendForm" class="form-stack">
+                <label>
+                  Subject
+                  <input
+                    id="formSubject"
+                    required
+                    maxlength="90"
+                    placeholder="Plan idea, reminder, sweet note"
+                  />
+                </label>
+                <label>
+                  Mood
+                  <select id="formMood">
+                    <option value="sweet">Sweet</option>
+                    <option value="important">Important</option>
+                    <option value="surprise">Surprise</option>
+                  </select>
+                </label>
+                <label>
+                  Message
+                  <textarea
+                    id="formMessage"
+                    required
+                    rows="4"
+                    placeholder="Send something to the backend forms list"
+                  ></textarea>
+                </label>
+                <button class="primary" type="submit">Submit form</button>
+                <p class="form-status" id="formStatus" role="status"></p>
+              </form>
+            </section>
+          </aside>
+        </div>
+
+        <section class="backend-board" aria-label="Backend form submissions">
+          <div class="section-heading">
+            <p class="eyebrow">Notifications</p>
+            <h2 id="submissionHeading">Inbox</h2>
+          </div>
+          <div class="submission-list" id="submissionList"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="eventPillTemplate">
+      <button class="event-pill" type="button"></button>
+    </template>
+
+    <div class="modal-backdrop hidden" id="dailyModal" role="presentation">
+      <section
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dailyModalTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Today's setup</p>
+            <h2 id="dailyModalTitle">Tasks and challenge</h2>
+          </div>
+          <button class="icon-btn" id="closeDailyModal" type="button" aria-label="Close modal">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form id="dailyForm" class="form-stack">
+          <div class="daily-form-grid" id="dailyFormTasks"></div>
+          <label>
+            Challenge for the day
+            <textarea
+              id="dailyChallengeInput"
+              rows="4"
+              maxlength="220"
+              placeholder="Write a small challenge for today"
+            ></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="primary" type="submit">Save tasks and challenge</button>
+            <button class="secondary" id="cancelDailyModal" type="button">Cancel</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="app.js?v=20260510-profile-photo"></script>
+  </body>
+</html>

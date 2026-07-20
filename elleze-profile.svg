@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Elleze profile">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3b84d"/>
+      <stop offset="0.52" stop-color="#dc6677"/>
+      <stop offset="1" stop-color="#7971d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="60" fill="url(#bg)"/>
+  <circle cx="60" cy="45" r="24" fill="#fffaf3"/>
+  <path d="M23 107c7-27 25-41 37-41s30 14 37 41" fill="#fffaf3"/>
+  <text x="60" y="49" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#b93d54">E</text>
+</svg>
